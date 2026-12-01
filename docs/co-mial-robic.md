@@ -32,3 +32,9 @@
 2. Czy po zresetowaniu przerwy wyświetlacz ma wrócić do pracy, czy pozostać w trybie przerwy.
 3. Czy wartości ułamkowe mają być obsługiwane jako części minut i jak przeliczać je na sekundy.
 4. Czy po zamknięciu programu ustawienia czasu pracy i przerwy powinny być zapamiętane.
+
+## Porównanie z siedmioma zasadami minutnika
+
+Po spojrzeniu do lekcji udało się odtworzyć sześć z siedmiu zasad: regulowany czas pracy i przerwy, wspólny przycisk Start/Pauza, przycisk Reset, widoczny licznik cykli, automatyczne rozpoczęcie przerwy i format czasu mm:ss. W oryginalnym siódmym punkcie łączyły się zasady dotyczące języka interfejsu i sposobu zbudowania projektu; częściowo udało się odtworzyć język oraz brak dodatkowych bibliotek, ale nie dało się precyzyjnie odtworzyć całego językowego i technicznego wymagania z pamięci.
+
+Program w sytuacji, o której żadna z siedmiu zasad nie mówiła, zachowuje liczniki i historię przy naciśnięciu Reset: reset nie zeruje `_cycles` ani `_history`, zatrzymuje timer i zawsze wraca do trybu pracy z ustawionym czasem pracy. To decyzja modelu, ponieważ nie wynikała z oryginalnego promptu ani z kodu wymagającego tego zachowania.

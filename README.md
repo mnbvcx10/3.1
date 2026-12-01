@@ -84,3 +84,31 @@ W katalogu projektu:
 cd minutnik
 dotnet run
 ```
+
+---
+
+## 5. Rozbiór promptu z pokazu
+
+Poniżej rozbity jest prompt budujący minutnik: `co` opisuje oczekiwany rezultat, `jak` opisuje technologię i sposób wykonania, a `po czym` opisuje warunek zakończenia lub możliwą do sprawdzenia cechę wyniku.
+
+| Linia promptu | Rodzaj | Treść |
+|:---|:---:|:---|
+| Napisz aplikację desktopową na platformie Avalonia .NET/C#. | jak | wybiera framework i język implementacji |
+| Zbuduj minutnik Pomodoro. | co | określa nazwę i rodzaj aplikacji |
+| Czas pracy ma wynosić 25 minut, a przerwa 5 minut. | co | określa domyślne długości sesji |
+| Czas pracy i przerwy powinien dać się zmienić w oknie. | co | określa oczekiwane sterowanie ustawieniami |
+| Dodaj jeden przycisk Start/Pauza i drugi przycisk Reset. | co | określa wymagane akcje i kontrolki |
+| Pokaż widoczny licznik ukończonych cykli. | co | określa stan widoczny dla użytkownika |
+| Po skończonej pracy przerwa ma startować sama. | co | określa automatyczne przejście do przerwy |
+| Po zakończeniu przerwy automatycznie wróć do pracy. | co | określa pełny cykl automatycznych przejść |
+| Pokazuj czas w formacie mm:ss. | co | określa format widocznego stanu |
+| Interfejs ma być po polsku, a nazwy w kodzie po angielsku. | jak | określa język interfejsu i konwencję kodu |
+| Wykorzystaj istniejący szablon Avalonia i nie dodawaj bibliotek. | jak | ogranicza strukturę projektu i zależności |
+| Całą logikę umieść w `MainWindow.axaml.cs`. | jak | określa miejsce implementacji |
+| Zadanie jest skończone, kiedy aplikacja uruchamia się i działa. | po czym | podaje końcowy warunek weryfikowalny przez uruchomienie |
+
+**Liczba linii „co”: 8. Liczba linii „jak”: 4. Liczba linii „po czym”: 1. Najmniej jest instrukcji opisujących po czym poznasz, że skończono.**
+
+### Licznik cykli po naciśnięciu Reset w trakcie przerwy
+
+Aktualnie program po naciśnięciu Reset zatrzymuje timer, nie zeruje `_cycles` ani historii `_history`, przełącza tryb na pracę i ustawia czas na bieżący czas pracy. Zatem licznik cykli nie jest resetowany, a historia pozostaje; Reset resetuje tylko bieżący timer i tryb sesji. Jest to decyzja modelu, którego implementacja nie wynikała z jednej z siedmiu zasad i nie została przez użytkownika jednoznacznie określona.
